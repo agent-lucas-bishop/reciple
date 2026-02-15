@@ -1,0 +1,576 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Shadows+Into+Light&display=swap');
+
+:root {
+  --chalk-bg: #2b2b2b;
+  --chalk-board: #1a3a1a;
+  --chalk-board-light: #1f4a1f;
+  --chalk-white: #e8e4d9;
+  --chalk-dim: #8b8575;
+  --mustard: #e8b931;
+  --tomato: #d44638;
+  --herb: #5fa55a;
+  --wood: #5c3a21;
+  --wood-light: #8b5e3c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Caveat', cursive;
+  background: var(--chalk-bg);
+  color: var(--chalk-white);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 8px;
+  border-bottom: 2px solid var(--wood);
+}
+
+.header-left, .header-right {
+  width: 40px;
+}
+
+.header-center {
+  text-align: center;
+}
+
+.logo {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 2.2rem;
+  color: var(--mustard);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--chalk-dim);
+}
+
+.icon-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--chalk-dim);
+  background: transparent;
+  color: var(--chalk-white);
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.icon-button:hover {
+  border-color: var(--mustard);
+  color: var(--mustard);
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Chalkboard */
+.chalkboard {
+  background: var(--chalk-board);
+  border: 8px solid var(--wood);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.3),
+    0 4px 12px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.chalkboard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.03) 0%, transparent 70%),
+    radial-gradient(ellipse at 70% 80%, rgba(255,255,255,0.02) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.chalkboard-inner {
+  padding: 20px 24px;
+  position: relative;
+}
+
+.chalkboard-title {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 1.5rem;
+  color: var(--mustard);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.ingredient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  padding: 4px 8px;
+  transition: all 0.3s;
+}
+
+.ingredient-bullet {
+  color: var(--herb);
+  font-size: 1.2rem;
+}
+
+.ingredient-text {
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.ingredient-hidden {
+  opacity: 0.3;
+}
+
+.ingredient-hidden .ingredient-text {
+  font-style: italic;
+  letter-spacing: 3px;
+}
+
+.ingredient-new {
+  animation: chalkWrite 0.6s ease-out;
+}
+
+@keyframes chalkWrite {
+  0% { opacity: 0; transform: translateX(-10px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.chalkboard-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--chalk-dim);
+}
+
+/* Guess Input */
+.guess-input-wrapper {
+  position: relative;
+}
+
+.guess-input-container {
+  display: flex;
+  gap: 8px;
+}
+
+.guess-input {
+  flex: 1;
+  padding: 12px 16px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  background: rgba(255,255,255,0.08);
+  border: 2px solid var(--wood-light);
+  border-radius: 8px;
+  color: var(--chalk-white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.guess-input:focus {
+  border-color: var(--mustard);
+}
+
+.guess-input::placeholder {
+  color: var(--chalk-dim);
+}
+
+.guess-input:disabled {
+  opacity: 0.5;
+}
+
+.guess-button {
+  padding: 12px 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: var(--herb);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.guess-button:hover:not(:disabled) {
+  background: #4a8a46;
+  transform: translateY(-1px);
+}
+
+.guess-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Suggestions */
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 80px;
+  background: #3a3a3a;
+  border: 2px solid var(--wood-light);
+  border-radius: 0 0 8px 8px;
+  border-top: none;
+  z-index: 10;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 10px 16px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.suggestion-item:hover,
+.suggestion-selected {
+  background: rgba(232, 185, 49, 0.2);
+  color: var(--mustard);
+}
+
+/* Guess History */
+.guess-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guess-history-title {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 1.2rem;
+  color: var(--chalk-dim);
+}
+
+.guess-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  border-left: 3px solid var(--tomato);
+}
+
+.guess-row.guess-correct {
+  border-left-color: var(--herb);
+  background: rgba(95, 165, 90, 0.1);
+}
+
+.guess-number {
+  font-size: 1rem;
+  color: var(--chalk-dim);
+  min-width: 20px;
+}
+
+.guess-name {
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.guess-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.85rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.badge-correct {
+  background: rgba(95, 165, 90, 0.3);
+}
+
+.badge-match {
+  background: rgba(232, 185, 49, 0.2);
+}
+
+.badge-miss {
+  background: rgba(212, 70, 56, 0.15);
+  color: var(--chalk-dim);
+}
+
+.guesses-remaining {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--chalk-dim);
+}
+
+/* Game Over */
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.game-over-header {
+  text-align: center;
+}
+
+.game-over-title {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 2rem;
+}
+
+.game-over-title.win { color: var(--herb); }
+.game-over-title.lose { color: var(--tomato); }
+
+.dish-reveal {
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid var(--wood-light);
+  width: 100%;
+}
+
+.dish-name {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 2rem;
+  color: var(--mustard);
+  margin-bottom: 4px;
+}
+
+.dish-cuisine {
+  font-size: 1.1rem;
+  color: var(--herb);
+}
+
+.dish-fact {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: var(--chalk-dim);
+  line-height: 1.3;
+}
+
+.recipe-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--mustard);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.recipe-link:hover {
+  color: var(--herb);
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.stat {
+  text-align: center;
+  padding: 8px;
+}
+
+.stat-number {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 1.8rem;
+  color: var(--mustard);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--chalk-dim);
+}
+
+/* Distribution */
+.distribution {
+  width: 100%;
+}
+
+.distribution h4 {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--chalk-dim);
+}
+
+.dist-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dist-label {
+  min-width: 16px;
+  text-align: right;
+  font-size: 1rem;
+  color: var(--chalk-dim);
+}
+
+.dist-bar-bg {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dist-bar {
+  background: var(--herb);
+  padding: 2px 8px;
+  font-size: 0.85rem;
+  color: white;
+  text-align: right;
+  border-radius: 4px;
+  min-width: 24px;
+  transition: width 0.5s ease;
+}
+
+/* Share Button */
+.share-button {
+  padding: 14px 32px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--herb);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.share-button:hover {
+  background: #4a8a46;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(95,165,90,0.3);
+}
+
+/* Help Modal */
+.help-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.help-content {
+  background: #3a3a3a;
+  border: 3px solid var(--wood-light);
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.help-content h2 {
+  font-family: 'Shadows Into Light', cursive;
+  font-size: 1.8rem;
+  color: var(--mustard);
+  margin-bottom: 12px;
+}
+
+.help-content p {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.help-content ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.help-content li {
+  font-size: 1.1rem;
+  padding-left: 20px;
+  position: relative;
+}
+
+.help-content li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--herb);
+}
+
+.close-help {
+  width: 100%;
+  padding: 12px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: var(--mustard);
+  color: #2b2b2b;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 16px 0;
+  font-size: 0.9rem;
+  color: var(--chalk-dim);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .logo { font-size: 1.8rem; }
+  .ingredient-item { font-size: 1.2rem; }
+  .chalkboard-inner { padding: 16px; }
+  .guess-input { font-size: 1.1rem; padding: 10px 12px; }
+  .guess-button { padding: 10px 14px; font-size: 1.1rem; }
+  .dish-name { font-size: 1.6rem; }
+  .stat-number { font-size: 1.5rem; }
+}
